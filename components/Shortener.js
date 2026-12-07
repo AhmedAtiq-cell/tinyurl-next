@@ -5,17 +5,21 @@ import QRCode from "qrcode";
 import DomainPicker from "./DomainPicker";
 
 const QR_OPTIONS = { errorCorrectionLevel: "H" };
+const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
 async function shortenUrl(longUrl) {
-  const response = await fetch(
-    `https://da.gd/s?url=${encodeURIComponent(longUrl)}`
-  );
-  const text = (await response.text()).trim();
+  const response = await fetch(`${API_URL}/save`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ longUrl }),
+  });
 
-  if (!response.ok || !text.startsWith("http")) {
+  const data = await response.json();
+
+  if (!response.ok || !data.ok) {
     throw new Error("Unable to shorten this URL.");
   }
-  return text;
+  return data.shortURL;
 }
 
 function makeQrPreview(url) {
@@ -394,4 +398,4 @@ export default function Shortener() {
       )}
     </div>
   );
-}
+};
