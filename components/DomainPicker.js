@@ -13,11 +13,11 @@ export default function DomainPicker({ id }) {
         id={id}
         onClick={() => setOpen((value) => !value)}
       >
-        <span>da.gd</span>
+        <span>tinyurl.com</span>
         <span>⌄</span>
       </button>
       <div className="domain-menu" style={{ display: open ? "block" : "none" }}>
-        <div className="domain-option">da.gd</div>
+        <div className="domain-option">tinyurl.com</div>
         <button type="button" className="add-domain">
           🔒 Add Domain
         </button>
